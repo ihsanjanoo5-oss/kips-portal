@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KIPS Digital System</title>
+<meta name="theme-color" content="#0b2a5b">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KIPS Digital System">
+<style>
+html,body{margin:0;height:100%;background:#0b2a5b;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;padding-top:env(safe-area-inset-top)}
+#off{display:none;position:fixed;inset:0;background:#0b2a5b;color:#fff;font-family:sans-serif;text-align:center;padding:40px 20px}
+#off button{margin-top:16px;padding:10px 22px;border:0;border-radius:10px;font-weight:700;font-size:16px}
+</style></head><body>
+<iframe id="f" allow="clipboard-write; camera" title="KIPS Digital System"></iframe>
+<div id="off"><h2>انٹرنیٹ نہیں ہے</h2><p>No internet connection.</p><button onclick="load()">دوبارہ کوشش / Retry</button></div>
+<script src="config.js"></script>
+<script>
+function load(){
+  var f=document.getElementById('f'),off=document.getElementById('off');
+  if(!navigator.onLine){off.style.display='block';f.style.display='none';return}
+  off.style.display='none';f.style.display='block';f.src=window.KIPS_APP_URL;
+}
+window.addEventListener('online',load);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+load();
+</script></body></html>
